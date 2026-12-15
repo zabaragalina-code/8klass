@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2B1B14">
+<meta name="description" content="Интерактивный рабочий лист по математике, 5 класс: деление натуральных чисел и дроби. Запись частного дробью, дробь как деление, равное деление, задачи. Автопроверка, отметка и код результата.">
+<title>Деление и дроби · интерактивный лист · 5 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cocoa:#2B1B14; --cocoa2:#3A261C; --cocoa-line:#57392A; --cocoa-soft:#7A5340;
+  --paper:#F8F4EC; --card:#FFFFFF; --card2:#F3EEE4;
+  --text:#241A14; --soft:#7A6A5C; --line:#E4DBCC;
+  --tang:#FF7A18; --tangD:#C25400;
+  --teal:#0FB5A5; --tealD:#078074;
+  --gold:#FFC53D; --goldD:#8A6100;
+  --magenta:#E8368F; --magentaD:#B01E68;
+  --lime:#9BD62B; --limeD:#5E8A0A;
+  --red:#E23B2E; --redD:#B02418;
+  --blue:#2F6FED; --blueD:#1E4FB8;
+  --violet:#9B6BFF;
+  --grid:rgba(43,27,20,.06);
+  --top-h:60px; --nav-h:48px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--tang) #EAE3D6}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--text);background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;font-size:16px;line-height:1.5;overflow-x:hidden;padding-bottom:96px;
+}
+body::after{content:"";position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#EAE3D6}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--tang),var(--gold));border-radius:8px;border:3px solid #EAE3D6}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--tangD),var(--teal))}
+.dark-scroll{scrollbar-color:var(--gold) var(--cocoa)}
+.dark-scroll::-webkit-scrollbar-track{background:var(--cocoa)}
+.dark-scroll::-webkit-scrollbar-thumb{border-color:var(--cocoa);background:linear-gradient(180deg,var(--gold),var(--tang))}
+::selection{background:var(--gold);color:var(--cocoa)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+.ic{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+h1,h2,h3,h4{font-family:'Unbounded','Nunito',sans-serif;font-weight:700;letter-spacing:-.01em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.03;font-weight:800;font-size:.95em;vertical-align:-.85em}
+.fr .fn{padding:0 .22em;border-bottom:.12em solid currentColor}
+.fr .fd{padding:0 .22em}
+
+#top{position:fixed;top:0;left:0;right:0;height:var(--top-h);z-index:120;background:rgba(43,27,20,.96);backdrop-filter:blur(10px);border-bottom:2px solid var(--cocoa-line)}
+.top-in{max-width:940px;margin:0 auto;height:100%;display:flex;align-items:center;gap:10px;padding:0 14px}
+.brand{display:flex;align-items:center;gap:9px;color:#FBF3E8;text-decoration:none;flex:none}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--tang),var(--gold));display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px var(--cocoa-line)}
+.brand-mark .fr{font-size:13px;vertical-align:0}
+.brand b{font-family:'Unbounded';font-size:14px;display:block;line-height:1.1}
+.brand small{display:block;font-size:9.5px;color:#C6A894;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.top-chip{font-family:'Unbounded';font-size:11.5px;font-weight:700;color:#FBF3E8;background:var(--cocoa-line);border:1.5px solid #6B4834;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.top-chip b{color:var(--gold)}
+#timerChip{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:11px;border:1.5px solid #6B4834;background:var(--cocoa-line);color:#FBF3E8;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.iconbtn:hover{background:var(--tang);border-color:var(--tang)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:15px;border-radius:13px;padding:12px 18px;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;line-height:1.15}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-tang{background:var(--tang);color:#fff;box-shadow:0 6px 18px rgba(255,122,24,.32)}
+.btn-tang:hover{background:var(--tangD)}
+.btn-teal{background:var(--tealD);color:#fff}
+.btn-teal:hover{background:#056058}
+.btn-gold{background:var(--gold);color:#3A2600}
+.btn-gold:hover{background:#FFD469}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--text)}
+.btn-ghost:hover{border-color:var(--tang);color:var(--tangD)}
+.btn-sm{padding:8px 13px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+#snav{position:fixed;top:var(--top-h);left:0;right:0;height:var(--nav-h);z-index:110;background:rgba(248,244,236,.96);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+.snav-in{max-width:940px;margin:0 auto;height:100%;display:flex;align-items:center;gap:8px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.snav-in::-webkit-scrollbar{display:none}
+.schip{flex:none;display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:13px;color:var(--soft);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.15s;white-space:nowrap}
+.schip:hover{border-color:var(--tang);color:var(--tangD)}
+.schip.on{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.schip i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.schip.done i{background:var(--lime)}
+.schip.part i{background:var(--gold)}
+.snav-prog{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;color:var(--soft)}
+.progbar{width:90px;height:8px;border-radius:5px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tang),var(--gold));transition:width .3s}
+
+.hero{padding:calc(var(--top-h) + var(--nav-h) + 26px) 0 8px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:1150px;height:440px;pointer-events:none;
+  background:radial-gradient(430px 250px at 20% 60%,rgba(255,122,24,.2),transparent 70%),radial-gradient(400px 230px at 74% 40%,rgba(15,181,165,.18),transparent 70%),radial-gradient(360px 210px at 50% 82%,rgba(232,54,143,.12),transparent 70%);}
+.hero-in{position:relative}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--tangD);background:#fff;border:1.5px dashed var(--tang);padding:6px 13px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(24px,4.6vw,38px);font-weight:900;line-height:1.1;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--tangD)}
+.hero p{color:var(--soft);font-weight:600;max-width:60ch;font-size:15.5px}
+.hero .hand{font-family:'Caveat';font-size:26px;color:var(--tealD);display:inline-block;transform:rotate(-1.5deg);margin-top:6px}
+.demo{margin-top:18px;background:var(--cocoa);border-radius:20px;padding:16px;box-shadow:0 18px 44px rgba(43,27,20,.28);position:relative;overflow:hidden}
+.demo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(251,243,232,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(251,243,232,.04) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.demo-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;position:relative}
+.dtab{font-size:12.5px;font-weight:900;padding:8px 13px;border-radius:999px;border:1.5px solid var(--cocoa-soft);background:transparent;color:#E4CDBA;cursor:pointer;transition:.15s}
+.dtab:hover{border-color:var(--gold);color:var(--gold)}
+.dtab.on{background:var(--gold);color:var(--cocoa);border-color:var(--gold)}
+.demo svg{width:100%;height:auto;display:block;position:relative}
+.scene{display:none}
+.scene.on{display:block}
+.scene.on .grow{transform-box:fill-box;transform-origin:left center;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.scene.on .pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.scene.on .pop2{animation:pop .5s .25s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.demo-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:8px;position:relative}
+.demo-cap .c1{font-family:'Caveat';font-size:22px;color:var(--gold)}
+.demo-cap .c2{font-size:11.5px;font-weight:800;color:#C6A894}
+.stripe{height:7px;margin-top:22px;background:linear-gradient(90deg,var(--tang) 0 16%,var(--gold) 16% 33%,var(--lime) 33% 50%,var(--teal) 50% 66%,var(--blue) 66% 83%,var(--magenta) 83% 100%)}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 6px 22px rgba(36,26,20,.07)}
+#setup{padding:18px;margin:18px 0 22px}
+.setup-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:12px}
+.fld label{display:block;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+.fld input,.fld select{width:100%;font-family:'Nunito';font-weight:800;font-size:16px;color:var(--text);background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;transition:.15s}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--tang);background:#fff;box-shadow:0 0 0 3px rgba(255,122,24,.15)}
+.fld select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FF7A18' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.setup-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.sw-row{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:var(--text);cursor:pointer}
+.sw{position:relative;width:44px;height:25px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--card2);border:1.5px solid var(--line);transition:.2s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:#BFAE9C;transition:.2s}
+.sw input:checked+i{background:var(--tealD);border-color:var(--teal)}
+.sw input:checked+i::after{left:21px;background:#fff}
+.setup-note{font-size:12.5px;color:var(--soft);font-weight:700;margin-top:10px;line-height:1.4}
+
+.sheet{margin:0 0 22px;scroll-margin-top:calc(var(--top-h) + var(--nav-h) + 12px)}
+.sheet-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sheet-num{font-family:'Unbounded';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--tang),var(--magenta));border-radius:999px;padding:6px 14px}
+.sheet-head h2{font-size:clamp(17px,2.6vw,22px);font-weight:700}
+.sheet-body{padding:20px}
+.blk{padding:16px 0;border-bottom:1.5px dashed var(--line)}
+.blk:first-child{padding-top:0}
+.blk:last-child{border:none;padding-bottom:0}
+.blk-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:10px}
+.blk-n{flex:none;width:32px;height:32px;border-radius:10px;background:var(--cocoa);color:#fff;display:grid;place-items:center;font-family:'Unbounded';font-size:14px;font-weight:700}
+.blk-h .tt{flex:1;font-family:'Unbounded';font-size:15px;font-weight:700;line-height:1.3;padding-top:5px}
+.blk-h .cnt{flex:none;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;margin-top:4px;white-space:nowrap}
+.blk p.q{font-size:14.5px;font-weight:700;margin-bottom:10px}
+.tiny{font-size:12.5px;color:var(--soft);font-weight:700;margin-top:8px;line-height:1.4}
+.hintbox{border-left:4px solid var(--teal);background:rgba(15,181,165,.1);border-radius:0 10px 10px 0;padding:9px 12px;font-size:13px;font-weight:700;color:#065F57;margin:10px 0}
+.sample{border:1.5px dashed var(--tang);background:rgba(255,122,24,.08);border-radius:11px;padding:10px 13px;font-size:13.5px;font-weight:800;color:var(--tangD);margin:10px 0}
+.sample b{display:block;font-family:'Unbounded';font-size:11.5px;text-transform:uppercase;margin-bottom:3px}
+body.no-hints .hintbox,body.no-hints .sample{display:none}
+
+.finput{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px}
+.finput input{width:58px;height:36px;text-align:center;font-family:'Nunito';font-weight:800;font-size:17px;color:var(--text);background:#fff;border:1.8px solid #CBBBA6;border-radius:8px;padding:2px;transition:.15s}
+.finput input:focus{outline:none;border-color:var(--tang);box-shadow:0 0 0 3px rgba(255,122,24,.16)}
+.finput .bar{width:52px;height:3px;background:var(--text);border-radius:2px;margin:3px 0}
+.ninput{width:82px;height:40px;text-align:center;font-family:'Nunito';font-weight:800;font-size:17px;color:var(--text);background:#fff;border:1.8px solid #CBBBA6;border-radius:9px;padding:4px;transition:.15s}
+.ninput:focus{outline:none;border-color:var(--tang);box-shadow:0 0 0 3px rgba(255,122,24,.16)}
+.signpick{display:inline-flex;gap:4px;vertical-align:middle;margin:0 5px}
+.signpick button{width:40px;height:40px;border-radius:9px;border:1.8px solid #CBBBA6;background:#fff;color:var(--text);font-family:'Unbounded';font-size:16px;font-weight:700;cursor:pointer;transition:.12s;line-height:1}
+.signpick button:hover{border-color:var(--tang);color:var(--tangD)}
+.signpick button.on{background:var(--tang);border-color:var(--tang);color:#fff;transform:translateY(-1px)}
+.wordpick{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 3px}
+.wordpick button{min-height:40px;padding:8px 14px;border-radius:999px;border:1.8px solid #CBBBA6;background:#fff;color:var(--text);font-weight:800;font-size:14px;cursor:pointer;transition:.14s;line-height:1.2}
+.wordpick button:hover{border-color:var(--tang);color:var(--tangD);transform:translateY(-1px)}
+.wordpick button.on{background:var(--tang);border-color:var(--tang);color:#fff;box-shadow:0 4px 12px rgba(255,122,24,.28)}
+.field.ok .wordpick button.on,.field.ok .signpick button.on{background:var(--limeD);border-color:var(--limeD);box-shadow:none}
+.field.bad .wordpick button.on,.field.bad .signpick button.on{background:var(--redD);border-color:var(--redD);box-shadow:none}
+body.show-answers .field.bad .wordpick button.right{border-color:var(--limeD);color:var(--limeD);border-style:dashed}
+.rule .slot{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:8px}
+.field{position:relative;display:inline-flex;align-items:center;flex-wrap:wrap}
+.field.wide{display:flex;width:100%}
+.field.ok input{border-color:var(--limeD);background:rgba(155,214,43,.14)}
+.field.bad input{border-color:var(--red);background:rgba(226,59,46,.09)}
+.fb{display:none;font-size:12px;font-weight:900;margin-left:6px;white-space:nowrap}
+.field.ok .fb{display:inline;color:var(--limeD)}
+.field.bad .fb{display:inline;color:var(--redD)}
+.correct{display:none;font-size:12.5px;font-weight:800;color:var(--limeD);background:rgba(155,214,43,.16);border-radius:7px;padding:3px 9px;margin-left:6px}
+body.show-answers .field.bad .correct{display:inline-flex;align-items:center;gap:4px}
+
+.rowlist{display:flex;flex-direction:column;gap:10px}
+.qrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:16px;font-weight:800;padding:8px 10px;border-radius:12px;background:var(--card2)}
+.qrow .lt{font-family:'Unbounded';font-size:12.5px;color:var(--tangD);flex:none;min-width:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{border:1.5px solid var(--line);border-left:5px solid var(--rc);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:700;background:var(--card2);line-height:1.6}
+.rule b.h{display:block;font-family:'Unbounded';font-size:11.5px;text-transform:uppercase;color:var(--rc);margin-bottom:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:8px 6px;text-align:center;font-weight:800}
+.tbl th{background:var(--card2);font-family:'Unbounded';font-size:11px;font-weight:700;text-transform:uppercase}
+.tbl td.q{background:var(--card2);white-space:nowrap}
+.tbl .unit{font-size:12.5px;color:var(--soft);margin-left:3px}
+.prob{border:1.5px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;background:var(--card2)}
+.prob .pt{font-size:14.5px;font-weight:700;margin-bottom:10px;line-height:1.5}
+.prob .pt b{font-family:'Unbounded';font-size:12.5px;color:var(--tangD);margin-right:6px}
+.prob .ans{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:800}
+.choc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.refl{width:100%;border-collapse:collapse;font-size:13.5px}
+.refl th,.refl td{border:1.5px solid var(--line);padding:8px 6px;font-weight:800}
+.refl th{background:var(--card2);font-family:'Unbounded';font-size:10.5px;text-transform:uppercase}
+.refl td:first-child{text-align:left}
+.refl td.c{text-align:center;width:74px}
+.refl input{width:20px;height:20px;accent-color:var(--tang);cursor:pointer}
+
+#actions{position:fixed;left:0;right:0;bottom:0;z-index:115;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.act-in{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.act-info{flex:1;min-width:0}
+.act-info b{display:block;font-family:'Unbounded';font-size:14px;line-height:1.2}
+.act-info span{font-size:12px;font-weight:800;color:var(--soft)}
+.act-bar{height:7px;border-radius:5px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:5px;max-width:260px}
+.act-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tang),var(--gold));transition:width .3s}
+
+.ov{position:fixed;inset:0;z-index:200;display:none;background:rgba(43,27,20,.74);backdrop-filter:blur(6px);overflow-y:auto;padding:18px 14px}
+.ov.open{display:block}
+.ov-card{max-width:720px;margin:20px auto;background:var(--card);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;animation:ovpop .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes ovpop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.ov-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--cocoa);color:#FBF3E8}
+.ov-head h3{flex:1;font-size:17px}
+.ov-body{padding:20px}
+.res-top{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:var(--card2);stroke-width:12;fill:none}
+.ring .fg{stroke:var(--limeD);stroke-width:12;fill:none;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:'Unbounded';font-size:28px;font-weight:900}
+.res-main{flex:1;min-width:220px}
+.mark{display:inline-flex;align-items:baseline;gap:8px;font-family:'Unbounded';font-weight:900;font-size:38px;line-height:1}
+.mark small{font-size:13px;font-weight:700;color:var(--soft);font-family:'Nunito'}
+.res-line{font-size:15px;font-weight:800;margin-top:8px}
+.res-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rm{font-size:11.5px;font-weight:900;background:var(--card2);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.res-msg{font-family:'Caveat';font-size:24px;color:var(--tangD);margin-top:8px}
+.blockres{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.br{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800}
+.br .nm{flex:1;min-width:0}
+.br .bar{width:110px;height:9px;border-radius:5px;background:var(--card2);border:1px solid var(--line);overflow:hidden;flex:none}
+.br .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--teal))}
+.br.low .bar i{background:linear-gradient(90deg,var(--red),var(--gold))}
+.br .sc{flex:none;width:52px;text-align:right;font-family:'Unbounded';font-size:12.5px}
+.mistakes{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:14px}
+.mistakes h4{font-size:14px;margin-bottom:10px}
+.mrow{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:700;padding:8px 10px;border-radius:10px;background:rgba(226,59,46,.07);margin-bottom:6px;flex-wrap:wrap}
+.mrow .mq{flex:1;min-width:150px}
+.mrow .got{color:var(--redD)}
+.mrow .exp{color:var(--limeD)}
+.ov-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.codebox{margin-top:14px;background:var(--cocoa);color:#FBF3E8;border-radius:14px;padding:14px}
+.codebox h4{font-size:13px;color:var(--gold);margin-bottom:8px}
+.codebox textarea{width:100%;height:78px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#FBF3E8;background:#1F130D;border:1.5px solid var(--cocoa-line);border-radius:10px;padding:10px;resize:vertical;word-break:break-all}
+.hist{margin-top:14px;font-size:13px;font-weight:800;color:var(--soft)}
+.hist div{display:flex;gap:8px;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed var(--line)}
+textarea.paste{width:100%;height:100px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1.8px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+textarea.paste:focus{outline:none;border-color:var(--tang)}
+.decoded{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:none}
+.decoded.show{display:block}
+.keylist{margin-top:12px;font-size:13px;font-weight:700;max-height:280px;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:12px;display:none}
+.keylist.show{display:block}
+.keylist div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.keylist div:last-child{border:none}
+
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,90px);z-index:300;background:var(--cocoa);color:#fff;font-weight:800;font-size:14px;border-radius:13px;padding:12px 20px;box-shadow:0 16px 40px rgba(43,27,20,.5);opacity:0;transition:.32s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;gap:9px;align-items:center;max-width:92vw}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast .ic{color:var(--gold)}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:250;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.1}}
+.err{display:none;margin:16px 0;padding:14px;border:2px solid var(--red);background:rgba(226,59,46,.1);border-radius:12px;font-weight:800;color:var(--redD)}
+
+@media (max-width:760px){
+  .setup-grid{grid-template-columns:1fr 1fr}
+  .setup-grid .fld:first-child{grid-column:1/-1}
+  .rules,.grid2{grid-template-columns:1fr}
+  .sheet-body{padding:15px}
+  .brand small{display:none}
+  .tbl{font-size:13px}
+  .tbl th,.tbl td{padding:6px 3px}
+  .ninput{width:66px;height:38px;font-size:16px}
+  .finput input{width:50px;height:34px;font-size:16px}
+  .finput .bar{width:44px}
+  .signpick button{width:38px;height:38px}
+  .wordpick button{font-size:13.5px;padding:8px 12px}
+  .qrow{font-size:15px;padding:8px}
+  .act-info b{font-size:12.5px}
+  .act-bar{max-width:150px}
+  .ov{padding:10px 8px}
+  .ov-body{padding:15px}
+  .ring{width:104px;height:104px}
+  .ring .val{font-size:22px}
+  .mark{font-size:30px}
+}
+@media (max-width:420px){
+  .top-chip.hide-xs{display:none}
+  .btn{font-size:14px;padding:11px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  #top,#snav,#actions,.ov,#toast,.hero,#setup,.no-print{display:none!important}
+  body{background:#fff;padding:0}
+  .sheet{break-after:page}
+  .card{box-shadow:none;border-color:#999}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9H4zM17.5 8.5a5 5 0 0 1 0 7"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9H4zM17 9l5 6M22 9l-5 6"/></symbol>
+<symbol id="i-teacher" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM3 17l3 4M21 17l-3 4M8 9h8M8 13h5"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4H5a2 2 0 0 0-2 2v11"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><circle cx="12" cy="5" r="3"/><path d="M9.5 6.8 7.4 14.4M14.5 6.8l2.1 7.6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-fix" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M15.5 7.5l3 3"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 18M8.2 16.4 20 6"/></symbol>
+</defs></svg>
+
+<header id="top">
+  <div class="top-in">
+    <a class="brand" href="#hero">
+      <span class="brand-mark"><span class="fr"><span class="fn">3</span><span class="fd">4</span></span></span>
+      <span><b>Деление и дроби</b><small>5 класс · онлайн-лист</small></span>
+    </a>
+    <span class="top-chip hide-xs" id="variantChip">Вариант <b>—</b></span>
+    <span class="top-chip" id="timerChip"><svg class="ic"><use href="#i-clock"/></svg><span id="timerVal">00:00</span></span>
+    <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" title="Звук включён"><svg class="ic"><use id="soundIcon" href="#i-sound"/></svg></button>
+    <button class="iconbtn" id="teacherBtn" type="button" title="Панель учителя"><svg class="ic"><use href="#i-teacher"/></svg></button>
+  </div>
+</header>
+
+<nav id="snav">
+  <div class="snav-in">
+    <button class="schip on" type="button" data-go="sheet1"><i></i>Лист 1</button>
+    <button class="schip" type="button" data-go="sheet2"><i></i>Лист 2</button>
+    <button class="schip" type="button" data-go="sheet3"><i></i>Лист 3</button>
+    <div class="snav-prog"><span id="progText">0 / 0</span><span class="progbar"><i id="progFill"></i></span></div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="hero">
+  <div class="wrap hero-in">
+    <span class="kicker"><svg class="ic"><use href="#i-scissors"/></svg>Интерактивный лист · проверяется автоматически</span>
+    <h1>Деление натуральных чисел <em>и дроби</em></h1>
+    <p>Черта дроби — это знак деления. Заполни все поля на трёх листах и нажми «Проверить работу»: сразу увидишь отметку, разбор по блокам и свои ошибки. В правилах нужное слово просто нажимается пальцем.</p>
+    <span class="hand">7 : 3 = 7/3 — деление можно записать дробью!</span>
+    <div class="demo">
+      <div class="demo-tabs" id="demoTabs">
+        <button class="dtab on" type="button" data-s="0">Деление → дробь</button>
+        <button class="dtab" type="button" data-s="1">Дробь → деление</button>
+        <button class="dtab" type="button" data-s="2">Дробь = число</button>
+        <button class="dtab" type="button" data-s="3">Делим поровну</button>
+      </div>
+      <svg id="demoSvg" viewBox="0 0 560 190" role="img" aria-label="Демонстрация связи деления и дроби">
+        <g class="scene on" data-s="0">
+          <text x="40" y="105" font-family="Unbounded, sans-serif" font-size="40" font-weight="700" fill="#FBF3E8">7</text>
+          <circle cx="105" cy="82" r="5" fill="#FFC53D"/><circle cx="105" cy="102" r="5" fill="#FFC53D"/>
+          <text x="130" y="105" font-family="Unbounded, sans-serif" font-size="40" font-weight="700" fill="#FBF3E8">3</text>
+          <path class="grow" d="M200 92 H290" stroke="#FF7A18" stroke-width="4"/>
+          <path d="M290 92l-12-6v12z" fill="#FF7A18"/>
+          <g class="pop2">
+            <text x="360" y="76" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="36" font-weight="700" fill="#FFC53D">7</text>
+            <rect x="330" y="88" width="60" height="5" rx="2.5" fill="#FBF3E8"/>
+            <text x="360" y="132" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="36" font-weight="700" fill="#0FB5A5">3</text>
+          </g>
+          <text x="440" y="76" font-family="Nunito, sans-serif" font-size="14" font-weight="800" fill="#C6A894">делимое</text>
+          <text x="440" y="132" font-family="Nunito, sans-serif" font-size="14" font-weight="800" fill="#C6A894">делитель</text>
+          <text x="40" y="165" font-family="Nunito, sans-serif" font-size="15" font-weight="800" fill="#9BD62B">Деление не выполняется нацело — ответ записываем дробью</text>
+        </g>
+        <g class="scene" data-s="1">
+          <g class="pop">
+            <text x="70" y="76" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="36" font-weight="700" fill="#FFC53D">5</text>
+            <rect x="40" y="88" width="60" height="5" rx="2.5" fill="#FBF3E8"/>
+            <text x="70" y="132" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="36" font-weight="700" fill="#0FB5A5">8</text>
+          </g>
+          <path class="grow" d="M140 92 H250" stroke="#FF7A18" stroke-width="4"/>
+          <path d="M250 92l-12-6v12z" fill="#FF7A18"/>
+          <g class="pop2">
+            <text x="290" y="105" font-family="Unbounded, sans-serif" font-size="40" font-weight="700" fill="#FBF3E8">5</text>
+            <circle cx="355" cy="82" r="5" fill="#FFC53D"/><circle cx="355" cy="102" r="5" fill="#FFC53D"/>
+            <text x="380" y="105" font-family="Unbounded, sans-serif" font-size="40" font-weight="700" fill="#FBF3E8">8</text>
+          </g>
+          <text x="40" y="165" font-family="Nunito, sans-serif" font-size="15" font-weight="800" fill="#9BD62B">Любую дробь можно прочитать как частное двух чисел</text>
+        </g>
+        <g class="scene" data-s="2">
+          <g fill="#FFC53D">
+            <circle cx="46" cy="52" r="10"/><circle cx="74" cy="52" r="10"/><circle cx="102" cy="52" r="10"/><circle cx="130" cy="52" r="10"/>
+            <circle cx="196" cy="52" r="10"/><circle cx="224" cy="52" r="10"/><circle cx="252" cy="52" r="10"/><circle cx="280" cy="52" r="10"/>
+            <circle cx="346" cy="52" r="10"/><circle cx="374" cy="52" r="10"/><circle cx="402" cy="52" r="10"/><circle cx="430" cy="52" r="10"/>
+            <circle cx="46" cy="112" r="10"/><circle cx="74" cy="112" r="10"/><circle cx="102" cy="112" r="10"/><circle cx="130" cy="112" r="10"/>
+            <circle cx="196" cy="112" r="10"/><circle cx="224" cy="112" r="10"/><circle cx="252" cy="112" r="10"/><circle cx="280" cy="112" r="10"/>
+            <circle cx="346" cy="112" r="10"/><circle cx="374" cy="112" r="10"/><circle cx="402" cy="112" r="10"/><circle cx="430" cy="112" r="10"/>
+          </g>
+          <g stroke="#0FB5A5" stroke-width="2" fill="none" stroke-dasharray="5 4">
+            <rect x="30" y="32" width="116" height="40" rx="10"/><rect x="180" y="32" width="116" height="40" rx="10"/><rect x="330" y="32" width="116" height="40" rx="10"/>
+            <rect x="30" y="92" width="116" height="40" rx="10"/><rect x="180" y="92" width="116" height="40" rx="10"/><rect x="330" y="92" width="116" height="40" rx="10"/>
+          </g>
+          <text x="470" y="90" font-family="Unbounded, sans-serif" font-size="30" font-weight="700" fill="#FBF3E8">= 4</text>
+          <text x="40" y="170" font-family="Nunito, sans-serif" font-size="15" font-weight="800" fill="#9BD62B">24 : 6 = 4 — числитель делится на знаменатель нацело</text>
+        </g>
+        <g class="scene" data-s="3">
+          <g class="pop">
+            <rect x="30" y="34" width="150" height="26" rx="6" fill="#7A5340"/>
+            <rect x="30" y="74" width="150" height="26" rx="6" fill="#7A5340"/>
+            <rect x="30" y="114" width="150" height="26" rx="6" fill="#7A5340"/>
+            <g fill="#FF7A18">
+              <rect x="32" y="36" width="35" height="22" rx="4"/><rect x="32" y="76" width="35" height="22" rx="4"/><rect x="32" y="116" width="35" height="22" rx="4"/>
+            </g>
+            <g stroke="#2B1B14" stroke-width="1.6">
+              <path d="M67 34v26M104 34v26M141 34v26M67 74v26M104 74v26M141 74v26M67 114v26M104 114v26M141 114v26"/>
+            </g>
+          </g>
+          <path class="grow" d="M200 88 H280" stroke="#FFC53D" stroke-width="4"/>
+          <path d="M280 88l-12-6v12z" fill="#FFC53D"/>
+          <g class="pop2">
+            <text x="330" y="72" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="32" font-weight="700" fill="#FFC53D">3</text>
+            <rect x="304" y="82" width="52" height="5" rx="2.5" fill="#FBF3E8"/>
+            <text x="330" y="122" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="32" font-weight="700" fill="#0FB5A5">4</text>
+          </g>
+          <text x="380" y="72" font-family="Nunito, sans-serif" font-size="14" font-weight="800" fill="#C6A894">3 шоколадки</text>
+          <text x="380" y="122" font-family="Nunito, sans-serif" font-size="14" font-weight="800" fill="#C6A894">на 4 детей</text>
+          <text x="30" y="172" font-family="Nunito, sans-serif" font-size="15" font-weight="800" fill="#9BD62B">Каждому достанется 3/4 шоколадки: 3 : 4 = 3/4</text>
+        </g>
+      </svg>
+      <div class="demo-cap"><span class="c1" id="demoCap">Черта дроби — это знак деления</span><span class="c2" id="demoSub">7 : 3 = 7/3</span></div>
+    </div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<div class="wrap">
+  <div class="err" id="errBox"></div>
+
+  <div class="card" id="setup">
+    <div class="setup-grid">
+      <div class="fld"><label for="fio">Фамилия и имя</label><input id="fio" type="text" placeholder="Например: Иванова Мария" autocomplete="name"></div>
+      <div class="fld"><label for="klass">Класс</label><input id="klass" type="text" placeholder="5А" maxlength="6"></div>
+      <div class="fld"><label for="level">Уровень</label>
+        <select id="level">
+          <option value="support">Поддержка</option>
+          <option value="base" selected>База</option>
+          <option value="challenge">Вызов</option>
+        </select>
+      </div>
+    </div>
+    <div class="setup-foot">
+      <label class="sw-row"><span class="sw"><input type="checkbox" id="hints" checked><i></i></span>Подсказки и образец</label>
+      <button class="btn btn-ghost btn-sm" id="newBtn" type="button"><svg class="ic"><use href="#i-dice"/></svg>Новые числа</button>
+      <button class="btn btn-tang btn-sm" id="startBtn" type="button">Начать работу</button>
+    </div>
+    <div class="setup-note">Работа сохраняется в этом браузере автоматически. Дробь можно записывать любой равной дробью — сокращать не обязательно.</div>
+  </div>
+
+  <section class="sheet" id="sheet1">
+    <div class="sheet-head"><span class="sheet-num">Лист 1</span><h2>Деление · правила · частное дробью</h2></div>
+    <div class="card sheet-body">
+      <div class="blk" id="b1"></div>
+      <div class="blk" id="b2"></div>
+      <div class="blk" id="b3"></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet2">
+    <div class="sheet-head"><span class="sheet-num">Лист 2</span><h2>Дробь как деление · вычисления</h2></div>
+    <div class="card sheet-body">
+      <div class="blk" id="b4"></div>
+      <div class="blk" id="b5"></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet3">
+    <div class="sheet-head"><span class="sheet-num">Лист 3</span><h2>Задачи · проверь себя · самооценка</h2></div>
+    <div class="card sheet-body">
+      <div class="blk" id="b6"></div>
+      <div class="blk" id="b7"></div>
+      <div class="blk" id="b8"></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<div id="actions">
+  <div class="act-in">
+    <div class="act-info">
+      <b id="actTitle">Заполнено 0 из 0</b>
+      <span id="actSub">Заполни поля и проверь работу</span>
+      <div class="act-bar"><i id="actFill"></i></div>
+    </div>
+    <button class="btn btn-ghost btn-sm no-print" id="newBtn2" type="button" title="Новые числа"><svg class="ic"><use href="#i-dice"/></svg></button>
+    <button class="btn btn-teal" id="checkBtn" type="button"><svg class="ic"><use href="#i-check"/></svg>Проверить работу</button>
+  </div>
+</div>
+
+<div class="ov" id="resOv" role="dialog" aria-modal="true" aria-label="Результаты работы">
+  <div class="ov-card">
+    <div class="ov-head"><h3>Результат работы</h3><button class="iconbtn" id="resClose" type="button" aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="ov-body" id="resBody"></div>
+  </div>
+</div>
+
+<div class="ov" id="teaOv" role="dialog" aria-modal="true" aria-label="Панель учителя">
+  <div class="ov-card">
+    <div class="ov-head"><h3>Панель учителя</h3><button class="iconbtn" id="teaClose" type="button" aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="ov-body">
+      <p style="font-size:14px;font-weight:700;color:var(--soft);margin-bottom:12px">Ученик присылает «код результата» из окна проверки. Вставьте его сюда — увидите отметку, разбор по блокам и ошибки.</p>
+      <textarea class="paste" id="codeIn" placeholder="Вставьте код результата, например ДД5-eyJ2Ijox..."></textarea>
+      <div class="ov-actions">
+        <button class="btn btn-tang btn-sm" id="decodeBtn" type="button"><svg class="ic"><use href="#i-key"/></svg>Расшифровать</button>
+        <button class="btn btn-ghost btn-sm" id="keysBtn" type="button">Ключи к текущему варианту</button>
+        <button class="btn btn-ghost btn-sm" id="printBtn" type="button">Печать листа</button>
+      </div>
+      <div class="decoded" id="decoded"></div>
+      <div class="keylist dark-scroll" id="keyList"></div>
+      <div class="hintbox" style="margin-top:16px">Файл самодостаточный: сохраните его как <b>index.html</b> и разместите на любом хостинге — GitHub Pages, Netlify, школьный сервер. Всё считается в браузере ученика.</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="confOv" role="dialog" aria-modal="true" aria-label="Подтверждение">
+  <div class="ov-card" style="max-width:440px">
+    <div class="ov-head"><h3>Новые числа?</h3></div>
+    <div class="ov-body">
+      <p style="font-size:14.5px;font-weight:700;margin-bottom:16px">Текущие ответы будут очищены, а задания получат новые числа. Продолжить?</p>
+      <div class="ov-actions">
+        <button class="btn btn-tang" id="confYes" type="button">Да, новые числа</button>
+        <button class="btn btn-ghost" id="confNo" type="button">Отмена</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"><svg class="ic"><use href="#i-check"/></svg><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var body=document.body;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function fr(n,d){return '<span class="fr"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function signCode(a,b){return a<b?'lt':(a>b?'gt':'eq');}
+function signChar(c){return c==='lt'?'<':(c==='gt'?'>':'=');}
+function pad2(n){return n<10?'0'+n:''+n;}
+function mmss(sec){return pad2(Math.floor(sec/60))+':'+pad2(sec%60);}
+
+var LV={
+  support:{name:'Поддержка',divs:[2,3,4,5,6],qMin:2,qMax:6,nMax:12,star:false},
+  base:{name:'База',divs:[3,4,5,6,7,8,9],qMin:3,qMax:9,nMax:20,star:true},
+  challenge:{name:'Вызов',divs:[6,7,8,9,11,12],qMin:5,qMax:12,nMax:30,star:true}
+};
+var STORE='delenie-drobi-5-v1';
+var S={seed:0,level:'base',fio:'',klass:'',hints:true,sound:true,answers:{},refl:{},startTs:0,checked:false,attempts:0,last:null,history:[]};
+var T=null,FIELDS=[],rng=null;
+
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
+function load(){
+  try{
+    var raw=localStorage.getItem(STORE);if(!raw)return false;
+    var o=JSON.parse(raw);
+    if(o&&typeof o==='object'){
+      S.seed=o.seed||0;S.level=LV[o.level]?o.level:'base';S.fio=o.fio||'';S.klass=o.klass||'';
+      S.hints=o.hints!==false;S.sound=o.sound!==false;S.answers=o.answers||{};S.refl=o.refl||{};
+      S.startTs=o.startTs||0;S.checked=!!o.checked;S.attempts=o.attempts||0;S.last=o.last||null;S.history=o.history||[];
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function ri(a,b){return a+Math.floor(rng()*(b-a+1));}
+function pick(arr){return arr[Math.floor(rng()*arr.length)];}
+
+function generate(){
+  rng=mulberry32(S.seed>>>0);
+  var L=LV[S.level],D=L.divs,i,a,b,q,d,n;
+  var m={level:S.level,warm:{},rules:[],toFrac:[],toDiv:[],toInt:[],fromInt:[],probs:[],self:[]};
+
+  b=pick(D);q=ri(L.qMin,L.qMax);a=b*q;
+  m.warm={a:a,b:b,c:q};
+
+  m.rules=[
+    {id:'r0',ans:'делимое',opts:['делимое','делитель','частное']},
+    {id:'r1',ans:'делитель',opts:['делитель','делимое','частное']},
+    {id:'r2',ans:'деления',opts:['деления','умножения','вычитания']},
+    {id:'r3',ans:'числитель',opts:['числитель','знаменатель']},
+    {id:'r4',ans:'знаменатель',opts:['знаменатель','числитель']},
+    {id:'r5',ans:'натуральному',opts:['натуральному','дробному','нулю']}
+  ];
+  m.rules.forEach(function(r){
+    var o=r.opts.slice();
+    for(i=o.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=o[i];o[i]=o[j];o[j]=t;}
+    r.shuffled=o;
+  });
+
+  for(i=0;i<6;i++){
+    b=pick(D);a=ri(1,L.nMax);
+    if(i<4){var guard=0;while(a%b===0&&guard++<20)a=ri(1,L.nMax);}
+    m.toFrac.push({id:'f'+i,a:a,b:b});
+  }
+  for(i=0;i<4;i++){
+    d=pick(D);n=ri(1,L.nMax);
+    m.toDiv.push({id:'d'+i,n:n,d:d});
+  }
+  for(i=0;i<4;i++){
+    d=pick(D);q=ri(L.qMin,L.qMax);
+    m.toInt.push({id:'i'+i,n:d*q,d:d,ans:q});
+  }
+  for(i=0;i<4;i++){
+    d=pick(D);n=ri(2,L.qMax);
+    m.fromInt.push({id:'n'+i,num:n,d:d,ans:n*d});
+  }
+
+  var k=ri(2,4),mm=k+ri(1,3);
+  m.probs.push({id:'p0',type:'choco',k:k,m:mm});
+  var p=pick([3,4,5,6]),len=ri(2,9),g2=0;
+  while(len%p===0&&g2++<20)len=ri(2,9);
+  m.probs.push({id:'p1',type:'ribbon',len:len,p:p});
+  d=pick(D);q=ri(L.qMin,L.qMax);
+  m.probs.push({id:'p2',type:'cereal',total:d*q,banks:d,ans:q});
+  if(L.star){
+    var cc=ri(4,7),pp=cc+ri(1,3);
+    m.probs.push({id:'p3',type:'pies',pies:pp,children:cc});
+  }
+
+  b=pick(D);a=ri(1,L.nMax);
+  m.self.push({id:'s0',type:'toFrac',a:a,b:b});
+  d=pick(D);n=ri(1,L.nMax);
+  m.self.push({id:'s1',type:'toDiv',n:n,d:d});
+  d=pick(D);q=ri(L.qMin,L.qMax);
+  m.self.push({id:'s2',type:'toInt',n:d*q,d:d,ans:q});
+  d=pick(D);n=ri(2,L.qMax);
+  m.self.push({id:'s3',type:'fromInt',num:n,d:d,ans:n*d});
+  if(L.star){
+    d=ri(2,9);q=ri(3,9);
+    m.self.push({id:'s4',type:'findX',n:d*q,q:q,ans:d});
+  }
+  return m;
+}
+
+function chocSVG(count,parts,highlight){
+  var s='',i,j,w=150,h=22;
+  for(i=0;i<count;i++){
+    s+='<g transform="translate(0,'+(i*(h+6))+')">';
+    s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="5" fill="#7A5340"/>';
+    for(j=0;j<parts;j++){
+      var cw=w/parts;
+      s+='<rect x="'+(j*cw+1.5).toFixed(1)+'" y="1.5" width="'+(cw-3).toFixed(1)+'" height="'+(h-3)+'" rx="3" fill="'+(j<highlight?'#FF7A18':'#8A6047')+'"/>';
+    }
+    s+='</g>';
+  }
+  var total=count*(h+6);
+  return '<svg viewBox="0 0 '+w+' '+total+'" width="'+Math.min(w,170)+'" height="'+Math.round(total*Math.min(w,170)/w)+'" aria-hidden="true">'+s+'</svg>';
+}
+function ribbonSVG(len,p){
+  var w=240,h=24,s='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="5" fill="#F3EEE4" stroke="#241A14" stroke-width="1.6"/>',i;
+  for(i=1;i<p;i++)s+='<line x1="'+(i*w/p).toFixed(1)+'" y1="0" x2="'+(i*w/p).toFixed(1)+'" y2="'+h+'" stroke="#0FB5A5" stroke-width="2" stroke-dasharray="4 3"/>';
+  s+='<text x="'+(w/2)+'" y="'+(h-7)+'" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#7A6A5C">'+len+' м</text>';
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="'+Math.min(w,240)+'" height="'+h+'" aria-hidden="true">'+s+'</svg>';
+}
+function fieldWrap(id,inner,correctHTML,wide){
+  return '<span class="field'+(wide?' wide':'')+'" data-field="'+id+'">'+inner+'<span class="fb"></span>'+(correctHTML?'<span class="correct">'+correctHTML+'</span>':'')+'</span>';
+}
+function fracInput(id,correct){
+  return fieldWrap(id,'<span class="finput"><input type="text" inputmode="numeric" autocomplete="off" data-f="'+id+'" data-part="n" aria-label="числитель"><span class="bar"></span><input type="text" inputmode="numeric" autocomplete="off" data-f="'+id+'" data-part="d" aria-label="знаменатель"></span>',correct);
+}
+function numInput(id,correct,w){
+  return fieldWrap(id,'<input class="ninput" type="text" inputmode="numeric" autocomplete="off" data-f="'+id+'"'+(w?' style="width:'+w+'px"':'')+' aria-label="ответ">',correct);
+}
+function signInput(id,correct){
+  return fieldWrap(id,'<span class="signpick" data-sign="'+id+'"><button type="button" data-v="lt" aria-label="меньше">&lt;</button><button type="button" data-v="eq" aria-label="равно">=</button><button type="button" data-v="gt" aria-label="больше">&gt;</button></span>',correct);
+}
+function wordInput(id,opts,ans){
+  var h='<span class="wordpick" data-word="'+id+'" role="group" aria-label="выбери слово">';
+  opts.forEach(function(o){h+='<button type="button" data-v="'+esc(o)+'"'+(o===ans?' class="right"':'')+'>'+esc(o)+'</button>';});
+  return fieldWrap(id,h+'</span>','верно: '+esc(ans),true);
+}
+function corrFrac(n,d){return n===d?'1':n+'/'+d;}
+
+function render(){
+  T=generate();FIELDS=[];
+  var lt=['а','б','в','г','д','е'];
+  var w=T.warm;
+
+  var h='<div class="blk-h"><span class="blk-n">1</span><span class="tt">Вспоминаем деление</span><span class="cnt" data-cnt="b1"></span></div>';
+  h+='<p class="q">а) В записи <b>'+w.a+' : '+w.b+' = '+w.c+'</b> назови компоненты деления.</p><div class="grid2">';
+  [['делимое',w.a],['делитель',w.b],['частное',w.c]].forEach(function(x,i){
+    var id='w'+i;
+    FIELDS.push({id:id,kind:'num',block:'b1',ans:x[1],q:'Компонент: '+x[0]});
+    h+='<div class="qrow"><span class="lt">'+(i+1)+'</span><span>'+x[0]+' —</span>'+numInput(id,x[1])+'</div>';
+  });
+  h+='</div><p class="q" style="margin-top:12px">б) Как правильно прочитать дробь '+fr(3,4)+'?</p>';
+  FIELDS.push({id:'wread',kind:'word',block:'b1',ans:'3 разделить на 4',q:'Чтение дроби 3/4'});
+  h+=wordInput('wread',['3 разделить на 4','4 разделить на 3','3 умножить на 4'],'3 разделить на 4');
+  h+='<div class="hintbox">Деление — это разделение на равные части. Результат деления называют частным.</div>';
+  $('#b1').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">2</span><span class="tt">Правила</span><span class="cnt" data-cnt="b2"></span></div>';
+  h+='<p class="q">Нажми правильное слово — оно встанет в правило. Всего 6 пропусков.</p><div class="rules">';
+  var texts=[
+    ['Компоненты деления','#FF7A18',['В записи '+w.a+' : '+w.b+' число '+w.a+' — это…',0,', а число '+w.b+' — это…',1,'']],
+    ['Черта дроби','#0FB5A5',['Черта дроби — это знак…',2,'']],
+    ['Частное дробью','#E8368F',['Чтобы записать частное дробью, делимое ставят в…',3,', а делитель — в…',4,'']],
+    ['Дробь и число','#5E8A0A',['Если числитель делится на знаменатель нацело, дробь равна…',5,' числу']]
+  ];
+  texts.forEach(function(t){
+    h+='<div class="rule" style="--rc:'+t[1]+'"><b class="h">'+t[0]+'</b>';
+    var seg=t[2];
+    for(var i=0;i<seg.length;i++){
+      if(typeof seg[i]==='number'){
+        var r=T.rules[seg[i]];
+        FIELDS.push({id:r.id,kind:'word',block:'b2',ans:r.ans,q:t[0]+' · пропуск '+(seg[i]+1)});
+        h+='<span class="slot">Пропуск '+(seg[i]+1)+'</span>'+wordInput(r.id,r.shuffled,r.ans);
+      }else if(seg[i])h+='<span>'+seg[i]+'</span>';
+    }
+    h+='</div>';
+  });
+  h+='</div><div class="hintbox">Любое натуральное число можно записать дробью со знаменателем 1: '+w.c+' = '+fr(w.c,1)+'.</div>';
+  $('#b2').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">3</span><span class="tt">Частное записываем дробью</span><span class="cnt" data-cnt="b3"></span></div>';
+  h+='<p class="q">Запиши частное в виде дроби. Делимое — сверху, делитель — снизу.</p>';
+  h+='<div class="sample"><b>Образец</b>7 : 3 = '+fr(7,3)+' &nbsp;·&nbsp; 1 : 6 = '+fr(1,6)+' &nbsp;·&nbsp; 12 : 4 = '+fr(12,4)+' (это же 3)</div>';
+  h+='<div class="grid2">';
+  T.toFrac.forEach(function(x,i){
+    FIELDS.push({id:x.id,kind:'frac',block:'b3',n:x.a,d:x.b,q:x.a+' : '+x.b});
+    h+='<div class="qrow"><span class="lt">'+lt[i]+')</span><span>'+x.a+' : '+x.b+' =</span>'+fracInput(x.id,corrFrac(x.a,x.b))+'</div>';
+  });
+  h+='</div><div class="hintbox">Если деление не выполняется нацело, ответ оставляем дробью — это точный ответ, а не «остаток».</div>';
+  $('#b3').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">4</span><span class="tt">Дробь записываем делением</span><span class="cnt" data-cnt="b4"></span></div>';
+  h+='<p class="q">Запиши каждую дробь в виде частного двух чисел.</p><div class="rowlist">';
+  T.toDiv.forEach(function(x,i){
+    FIELDS.push({id:x.id+'n',kind:'num',block:'b4',ans:x.n,q:x.n+'/'+x.d+' = ? : ? (делимое)'});
+    FIELDS.push({id:x.id+'d',kind:'num',block:'b4',ans:x.d,q:x.n+'/'+x.d+' = ? : ? (делитель)'});
+    h+='<div class="qrow"><span class="lt">'+lt[i]+')</span>'+fr(x.n,x.d)+'<span>=</span>'+numInput(x.id+'n',x.n,64)+'<span>:</span>'+numInput(x.id+'d',x.d,64)+'</div>';
+  });
+  h+='</div><div class="hintbox">Числитель дроби — это делимое, знаменатель — делитель. Порядок важен!</div>';
+  $('#b4').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">5</span><span class="tt">Дробь и натуральное число</span><span class="cnt" data-cnt="b5"></span></div>';
+  h+='<p class="q"><b>а) Вычисли.</b> Числитель делится на знаменатель нацело — запиши ответ натуральным числом.</p>';
+  h+='<div style="overflow-x:auto"><table class="tbl"><tr><th>Дробь</th><th>Деление</th><th>Ответ</th></tr>';
+  T.toInt.forEach(function(x){
+    FIELDS.push({id:x.id,kind:'num',block:'b5',ans:x.ans,q:x.n+'/'+x.d+' = натуральное число'});
+    h+='<tr><td class="q">'+fr(x.n,x.d)+'</td><td>'+x.n+' : '+x.d+'</td><td>'+numInput(x.id,x.ans)+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<p class="q" style="margin-top:16px"><b>б) Запиши натуральное число дробью</b> с указанным знаменателем.</p>';
+  h+='<div class="sample"><b>Образец</b>4 = '+fr(20,5)+', потому что 20 : 5 = 4. Умножаем число на знаменатель.</div>';
+  h+='<div style="overflow-x:auto"><table class="tbl"><tr><th>Число</th><th>Знаменатель</th><th>Числитель</th></tr>';
+  T.fromInt.forEach(function(x){
+    FIELDS.push({id:x.id,kind:'num',block:'b5',ans:x.ans,q:x.num+' = ?/'+x.d});
+    h+='<tr><td class="q"><b>'+x.num+'</b></td><td>'+x.d+'</td><td>'+numInput(x.id,x.ans)+'</td></tr>';
+  });
+  h+='</table></div><div class="hintbox">Проверка: раздели полученный числитель на знаменатель — должно получиться исходное число.</div>';
+  $('#b5').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">6</span><span class="tt">Задачи на равное деление</span><span class="cnt" data-cnt="b6"></span></div>';
+  T.probs.forEach(function(p,i){
+    h+='<div class="prob"><div class="pt"><b>'+(i+1)+'.</b>';
+    if(p.type==='choco'){
+      h+=p.k+' одинаковые шоколадки разделили поровну между '+p.m+' детьми. Сколько шоколадки получил каждый?</div>';
+      h+='<div class="choc">'+chocSVG(p.k,p.m,1)+'</div>';
+      FIELDS.push({id:p.id,kind:'frac',block:'b6',n:p.k,d:p.m,q:'Задача 1: шоколадки'});
+      h+='<div class="ans"><span>Ответ:</span>'+fracInput(p.id,corrFrac(p.k,p.m))+'<span class="unit">шоколадки</span></div>';
+    }
+    if(p.type==='ribbon'){
+      h+='Ленту длиной '+p.len+' м разрезали на '+p.p+' равные части. Какова длина каждой части?</div>';
+      h+='<div class="choc">'+ribbonSVG(p.len,p.p)+'</div>';
+      FIELDS.push({id:p.id,kind:'frac',block:'b6',n:p.len,d:p.p,q:'Задача 2: длина части ленты'});
+      h+='<div class="ans"><span>Ответ:</span>'+fracInput(p.id,corrFrac(p.len,p.p))+'<span class="unit">м</span></div>';
+    }
+    if(p.type==='cereal'){
+      h+=p.total+' кг крупы рассыпали поровну в '+p.banks+' банки. Сколько килограммов крупы в каждой банке?</div>';
+      FIELDS.push({id:p.id,kind:'num',block:'b6',ans:p.ans,q:'Задача 3: крупа в банке'});
+      h+='<div class="ans"><span>Ответ:</span>'+numInput(p.id,p.ans+' кг')+'<span class="unit">кг</span></div>';
+    }
+    if(p.type==='pies'){
+      h+=p.pies+' одинаковых пирогов разделили поровну между '+p.children+' детьми. Сколько пирога досталось каждому? Больше ли это одного пирога?</div>';
+      FIELDS.push({id:p.id+'a',kind:'frac',block:'b6',n:p.pies,d:p.children,q:'Задача 4: пироги каждому'});
+      FIELDS.push({id:p.id+'b',kind:'sign',block:'b6',ans:'gt',q:'Задача 4: сравнение с 1'});
+      h+='<div class="ans"><span>Каждому:</span>'+fracInput(p.id+'a',corrFrac(p.pies,p.children))+'<span>это</span>'+signInput(p.id+'b','>')+'<span>1</span></div>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="hintbox">В задачах на равное деление делим то, что делят, на то, между кем делят: 3 : 4 = '+fr(3,4)+'.</div>';
+  $('#b6').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">7</span><span class="tt">Проверь себя</span><span class="cnt" data-cnt="b7"></span></div>';
+  h+='<p class="q">Выполни самостоятельно, без подсказок.</p><div class="rowlist">';
+  T.self.forEach(function(s,i){
+    var star=s.type==='findX';
+    h+='<div class="qrow"><span class="lt">'+(i+1)+(star?'*':'')+'</span>';
+    if(s.type==='toFrac'){
+      FIELDS.push({id:s.id,kind:'frac',block:'b7',n:s.a,d:s.b,q:'Проверка: '+s.a+' : '+s.b});
+      h+='<span>Запиши дробью: '+s.a+' : '+s.b+' =</span>'+fracInput(s.id,corrFrac(s.a,s.b));
+    }
+    if(s.type==='toDiv'){
+      FIELDS.push({id:s.id+'n',kind:'num',block:'b7',ans:s.n,q:'Проверка: '+s.n+'/'+s.d+' делением (делимое)'});
+      FIELDS.push({id:s.id+'d',kind:'num',block:'b7',ans:s.d,q:'Проверка: '+s.n+'/'+s.d+' делением (делитель)'});
+      h+='<span>Запиши делением:</span>'+fr(s.n,s.d)+'<span>=</span>'+numInput(s.id+'n',s.n,64)+'<span>:</span>'+numInput(s.id+'d',s.d,64);
+    }
+    if(s.type==='toInt'){
+      FIELDS.push({id:s.id,kind:'num',block:'b7',ans:s.ans,q:'Проверка: '+s.n+'/'+s.d});
+      h+='<span>Вычисли:</span>'+fr(s.n,s.d)+'<span>=</span>'+numInput(s.id,s.ans);
+    }
+    if(s.type==='fromInt'){
+      FIELDS.push({id:s.id,kind:'num',block:'b7',ans:s.ans,q:'Проверка: '+s.num+' = ?/'+s.d});
+      h+='<span>Запиши число дробью: '+s.num+' =</span>'+numInput(s.id,s.ans)+'<span>/ '+s.d+'</span>';
+    }
+    if(s.type==='findX'){
+      FIELDS.push({id:s.id,kind:'num',block:'b7',ans:s.ans,q:'Проверка*: '+s.n+' : x = '+s.q});
+      h+='<span>Найди x: '+s.n+' : x = '+s.q+'</span>'+numInput(s.id,s.ans);
+    }
+    h+='</div>';
+  });
+  h+='</div>';
+  $('#b7').innerHTML=h;
+
+  h='<div class="blk-h"><span class="blk-n">8</span><span class="tt">Моя самооценка</span></div>';
+  h+='<p class="q">Отметь честно — это не оценивается, но поможет учителю.</p>';
+  h+='<div style="overflow-x:auto"><table class="refl"><tr><th>Я умею</th><th>Сам</th><th>С помощью</th><th>Трудно</th></tr>';
+  ['Называть компоненты деления','Записывать частное дробью','Записывать дробь делением','Решать задачи на равное деление'].forEach(function(t,i){
+    h+='<tr><td>'+t+'</td>';
+    ['self','help','hard'].forEach(function(v){h+='<td class="c"><input type="radio" name="refl'+i+'" value="'+v+'" data-refl="'+i+'" aria-label="'+t+' — '+v+'"></td>';});
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  $('#b8').innerHTML=h;
+
+  restoreInputs();updateProgress();
+  $('#variantChip').innerHTML='Вариант <b>'+variantCode()+'</b>';
+}
+function variantCode(){return (S.seed>>>0).toString(36).toUpperCase().slice(0,6)+'-'+S.level.charAt(0).toUpperCase();}
+
+function restoreInputs(){
+  $$('input[data-f]').forEach(function(el){
+    var id=el.getAttribute('data-f'),part=el.getAttribute('data-part'),v=S.answers[id];
+    if(v===undefined)return;
+    el.value=part?((v&&v[part])||''):v;
+  });
+  $$('[data-sign]').forEach(function(g){
+    var v=S.answers[g.getAttribute('data-sign')];
+    Array.prototype.slice.call(g.querySelectorAll('button')).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+  });
+  $$('[data-word]').forEach(function(g){
+    var v=S.answers[g.getAttribute('data-word')];
+    Array.prototype.slice.call(g.querySelectorAll('button')).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+  });
+  $$('[data-refl]').forEach(function(el){el.checked=S.refl[el.getAttribute('data-refl')]===el.value;});
+}
+function hasValue(f){
+  var v=S.answers[f.id];
+  if(f.kind==='frac')return !!(v&&String(v.n||'').trim()!=='');
+  return v!==undefined&&String(v).trim()!=='';
+}
+function filledCount(){var n=0;FIELDS.forEach(function(f){if(hasValue(f))n++;});return n;}
+function updateProgress(){
+  var total=FIELDS.length,got=filledCount(),pct=total?Math.round(got/total*100):0;
+  $('#progText').textContent=got+' / '+total;
+  $('#progFill').style.width=pct+'%';
+  $('#actFill').style.width=pct+'%';
+  $('#actTitle').textContent='Заполнено '+got+' из '+total;
+  $('#actSub').textContent=got===total?'Всё заполнено — проверяй!':'Осталось заполнить '+(total-got);
+  ['b1','b2','b3','b4','b5','b6','b7'].forEach(function(b){
+    var fs=FIELDS.filter(function(f){return f.block===b;}),ok=0;
+    fs.forEach(function(f){if(hasValue(f))ok++;});
+    var el=document.querySelector('[data-cnt="'+b+'"]');
+    if(el)el.textContent=ok+' / '+fs.length;
+  });
+  var map={sheet1:['b1','b2','b3'],sheet2:['b4','b5'],sheet3:['b6','b7']};
+  $$('.schip').forEach(function(ch){
+    var bs=map[ch.getAttribute('data-go')]||[],t=0,g=0;
+    bs.forEach(function(b){FIELDS.forEach(function(f){if(f.block===b){t++;if(hasValue(f))g++;}});});
+    ch.classList.toggle('done',t>0&&g===t);
+    ch.classList.toggle('part',g>0&&g<t);
+  });
+}
+var saveTimer=null;
+function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,350);}
+function touchStart(){if(!S.startTs){S.startTs=Date.now();save();}}
+function clearFieldMark(id){
+  var w=document.querySelector('[data-field="'+id+'"]');
+  if(w){w.classList.remove('ok','bad');var fb=w.querySelector('.fb');if(fb)fb.textContent='';}
+  body.classList.remove('show-answers');S.checked=false;
+}
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.tagName==='INPUT'&&el.hasAttribute('data-f')){
+    var id=el.getAttribute('data-f'),part=el.getAttribute('data-part');
+    var clean=el.value.replace(/[^0-9]/g,'').slice(0,4);
+    if(el.value!==clean)el.value=clean;
+    if(part){var cur=S.answers[id]||{};cur[part]=clean;S.answers[id]=cur;}
+    else S.answers[id]=clean;
+    touchStart();clearFieldMark(id);updateProgress();queueSave();
+  }
+  if(el.id==='fio'){S.fio=el.value;queueSave();}
+  if(el.id==='klass'){S.klass=el.value;queueSave();}
+});
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.hasAttribute&&el.hasAttribute('data-refl')){S.refl[el.getAttribute('data-refl')]=el.value;queueSave();}
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest)return;
+  var sb=e.target.closest('[data-sign] button');
+  if(sb){
+    var sg=sb.parentNode,sid=sg.getAttribute('data-sign');
+    S.answers[sid]=sb.getAttribute('data-v');
+    Array.prototype.slice.call(sg.querySelectorAll('button')).forEach(function(x){x.classList.toggle('on',x===sb);});
+    touchStart();clearFieldMark(sid);updateProgress();queueSave();blip(660,0.05,0.03);
+    return;
+  }
+  var wb=e.target.closest('[data-word] button');
+  if(wb){
+    var wg=wb.parentNode,wid=wg.getAttribute('data-word');
+    S.answers[wid]=wb.getAttribute('data-v');
+    Array.prototype.slice.call(wg.querySelectorAll('button')).forEach(function(x){x.classList.toggle('on',x===wb);});
+    touchStart();clearFieldMark(wid);updateProgress();queueSave();blip(720,0.05,0.03);
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  var el=e.target;
+  if(el.tagName!=='INPUT'||!el.hasAttribute('data-f'))return;
+  e.preventDefault();
+  var all=$$('input[data-f]'),i=all.indexOf(el);
+  if(i>=0&&i<all.length-1)all[i+1].focus();
+});
+
+function isCorrect(f){
+  var v=S.answers[f.id];
+  if(f.kind==='sign'||f.kind==='word')return v===f.ans;
+  if(f.kind==='num'){if(v===undefined||String(v).trim()==='')return false;return parseInt(v,10)===f.ans;}
+  if(f.kind==='frac'){
+    if(!v)return false;
+    var n=String(v.n||'').trim(),d=String(v.d||'').trim();
+    if(n==='')return false;
+    var nn=parseInt(n,10),dd=d===''?1:parseInt(d,10);
+    if(!isFinite(nn)||!isFinite(dd)||dd===0)return false;
+    return nn*f.d===f.n*dd;
+  }
+  return false;
+}
+function gotText(f){
+  var v=S.answers[f.id];
+  if(f.kind==='sign')return v?signChar(v):'—';
+  if(f.kind==='word')return v||'—';
+  if(f.kind==='num')return (v===undefined||v==='')?'—':v;
+  if(f.kind==='frac'){if(!v||(v.n===''&&v.d===''))return '—';return (v.n||'?')+'/'+(v.d||'1');}
+  return '—';
+}
+function expText(f){
+  if(f.kind==='sign')return signChar(f.ans);
+  if(f.kind==='word')return f.ans;
+  if(f.kind==='num')return String(f.ans);
+  if(f.kind==='frac')return corrFrac(f.n,f.d);
+  return '';
+}
+var BLOCK_NAMES={b1:'Блок 1 · компоненты деления',b2:'Блок 2 · правила',b3:'Блок 3 · частное дробью',b4:'Блок 4 · дробь делением',b5:'Блок 5 · дробь и число',b6:'Блок 6 · задачи',b7:'Блок 7 · проверь себя'};
+
+function check(){
+  if(!S.fio.trim()){
+    toast('Сначала напиши фамилию и имя');
+    $('#fio').focus();
+    document.getElementById('setup').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    return;
+  }
+  var blocks={},total=0,ok=0,empty=0,wrong=[];
+  Object.keys(BLOCK_NAMES).forEach(function(b){blocks[b]={ok:0,n:0};});
+  FIELDS.forEach(function(f){
+    var good=isCorrect(f);
+    if(!hasValue(f))empty++;
+    total++;blocks[f.block].n++;
+    if(good){ok++;blocks[f.block].ok++;}
+    else wrong.push({q:f.q,got:gotText(f),exp:expText(f),id:f.id});
+    var w=document.querySelector('[data-field="'+f.id+'"]');
+    if(w){w.classList.toggle('ok',good);w.classList.toggle('bad',!good);var fb=w.querySelector('.fb');if(fb)fb.textContent=good?'✓':'✗';}
+  });
+  var pct=Math.round(ok/total*100);
+  var mark=pct>=85?5:(pct>=70?4:(pct>=45?3:2));
+  var elapsed=S.startTs?Math.max(1,Math.round((Date.now()-S.startTs)/1000)):0;
+  S.checked=true;S.attempts++;
+  body.classList.add('show-answers');
+  var res={ok:ok,total:total,pct:pct,mark:mark,empty:empty,time:elapsed,blocks:blocks,wrong:wrong,
+    fio:S.fio,klass:S.klass,level:S.level,seed:S.seed,variant:variantCode(),attempt:S.attempts,date:new Date().toISOString()};
+  S.last=res;
+  S.history.unshift({pct:pct,mark:mark,ok:ok,total:total,variant:res.variant,date:res.date,time:elapsed});
+  S.history=S.history.slice(0,6);
+  save();showResult(res);
+  if(mark>=4){chord();confetti(mark===5?36:20);}else tone(300,0,0.28,0.06);
+}
+function resultCode(res){
+  var payload={v:1,f:res.fio,k:res.klass,s:res.seed,l:res.level,m:res.mark,p:res.pct,o:res.ok,t:res.total,e:res.empty,tm:res.time,a:res.attempt,d:res.date.slice(0,16),
+    b:Object.keys(res.blocks).map(function(k){return [k,res.blocks[k].ok,res.blocks[k].n];}),
+    w:res.wrong.slice(0,20).map(function(x){return [x.q,x.got,x.exp];})};
+  try{return 'ДД5-'+btoa(encodeURIComponent(JSON.stringify(payload)));}catch(e){return 'ДД5-'+res.pct;}
+}
+function resultText(res){
+  var L=['РЕЗУЛЬТАТ · деление натуральных чисел и дроби · 5 класс',res.fio+(res.klass?', '+res.klass+' класс':''),
+    'Вариант: '+res.variant+' · уровень: '+LV[res.level].name+' · попытка '+res.attempt,
+    'Верно: '+res.ok+' из '+res.total+' ('+res.pct+'%) · отметка: '+res.mark,
+    'Время: '+mmss(res.time)+(res.empty?' · не заполнено: '+res.empty:'')];
+  Object.keys(BLOCK_NAMES).forEach(function(b){L.push(BLOCK_NAMES[b]+': '+res.blocks[b].ok+'/'+res.blocks[b].n);});
+  if(res.wrong.length){L.push('Ошибки:');res.wrong.forEach(function(w){L.push(' • '+w.q+' — ответ: '+w.got+', верно: '+w.exp);});}
+  L.push('Дата: '+new Date(res.date).toLocaleString('ru-RU'));
+  L.push('Код: '+resultCode(res));
+  return L.join('\n');
+}
+function showResult(res){
+  var msgs={5:'Отлично! Деление и дроби — твоя тема.',4:'Хорошо! Ещё чуть-чуть — и будет отлично.',3:'Неплохо. Повтори правила и попробуй ещё раз.',2:'Нужно потренироваться. Разбери ошибки и попробуй снова.'};
+  var color=res.mark>=4?'var(--limeD)':(res.mark===3?'var(--goldD)':'var(--redD)');
+  var h='<div class="res-top"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="resRing" cx="60" cy="60" r="54" style="stroke:'+color+'"/></svg><div class="val" style="color:'+color+'">'+res.pct+'%</div></div>';
+  h+='<div class="res-main"><div class="mark" style="color:'+color+'">'+res.mark+'<small>отметка</small></div><div class="res-line">Верно <b>'+res.ok+'</b> из '+res.total+'</div>';
+  h+='<div class="res-meta"><span class="rm">'+esc(res.fio)+'</span>'+(res.klass?'<span class="rm">'+esc(res.klass)+' класс</span>':'')+'<span class="rm">Вариант '+res.variant+'</span><span class="rm">'+LV[res.level].name+'</span><span class="rm">'+mmss(res.time)+'</span><span class="rm">попытка '+res.attempt+'</span></div>';
+  h+='<div class="res-msg">'+msgs[res.mark]+'</div></div></div><div class="blockres">';
+  Object.keys(BLOCK_NAMES).forEach(function(b){
+    var bl=res.blocks[b],p=bl.n?Math.round(bl.ok/bl.n*100):0;
+    h+='<div class="br'+(p<60?' low':'')+'"><span class="nm">'+BLOCK_NAMES[b]+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="sc">'+bl.ok+'/'+bl.n+'</span></div>';
+  });
+  h+='</div>';
+  if(res.empty)h+='<div class="hintbox" style="border-color:var(--gold);background:rgba(255,197,61,.14);color:#7A5600">Не заполнено полей: '+res.empty+'. Они засчитаны как ошибки — вернись и допиши.</div>';
+  if(res.wrong.length){
+    h+='<div class="mistakes"><h4>Разбор ошибок ('+res.wrong.length+')</h4>';
+    res.wrong.slice(0,24).forEach(function(w){h+='<div class="mrow"><span class="mq">'+esc(w.q)+'</span><span class="got">твой ответ: '+esc(w.got)+'</span><span class="exp">верно: '+esc(w.exp)+'</span></div>';});
+    if(res.wrong.length>24)h+='<div class="tiny">Показаны первые 24 ошибки. Все ошибки подсвечены на листах.</div>';
+    h+='</div>';
+  }
+  h+='<div class="ov-actions">';
+  if(res.wrong.length)h+='<button class="btn btn-tang" id="fixBtn" type="button"><svg class="ic"><use href="#i-fix"/></svg>Исправить ошибки</button>';
+  h+='<button class="btn btn-teal" id="copyRes" type="button"><svg class="ic"><use href="#i-copy"/></svg>Скопировать результат</button>';
+  h+='<button class="btn btn-ghost" id="dlRes" type="button"><svg class="ic"><use href="#i-dl"/></svg>Скачать</button>';
+  if(navigator.share)h+='<button class="btn btn-ghost" id="shareRes" type="button"><svg class="ic"><use href="#i-share"/></svg>Отправить</button>';
+  h+='<button class="btn btn-gold" id="againBtn" type="button"><svg class="ic"><use href="#i-dice"/></svg>Новый вариант</button></div>';
+  h+='<div class="codebox"><h4>Код результата для учителя</h4><textarea readonly id="resCode">'+esc(resultCode(res))+'</textarea><div class="tiny" style="color:#C6A894;margin-top:8px">Скопируй код и отправь учителю — он увидит отметку и разбор.</div></div>';
+  if(S.history.length>1){
+    h+='<div class="hist"><b>Мои попытки</b>';
+    S.history.forEach(function(x,i){h+='<div><span>'+(i+1)+'.</span><span>'+x.ok+'/'+x.total+'</span><span>'+x.pct+'%</span><span>отметка '+x.mark+'</span><span>'+mmss(x.time)+'</span><span>'+x.variant+'</span></div>';});
+    h+='</div>';
+  }
+  $('#resBody').innerHTML=h;
+  openOv('resOv');
+  setTimeout(function(){var r=$('#resRing');if(r)r.style.strokeDashoffset=String(339.3*(1-res.pct/100));},60);
+  $('#copyRes').addEventListener('click',function(){copyText(resultText(res),'Результат скопирован — отправь учителю');});
+  $('#dlRes').addEventListener('click',function(){
+    var blob=new Blob([resultText(res)],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Результат_'+(res.fio||'ученик').replace(/\s+/g,'_')+'_'+res.variant+'.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast('Файл результата скачан');
+  });
+  var sh=$('#shareRes');
+  if(sh)sh.addEventListener('click',function(){navigator.share({title:'Результат: деление и дроби',text:resultText(res)}).catch(function(){});});
+  var fx=$('#fixBtn');
+  if(fx)fx.addEventListener('click',function(){
+    closeOv('resOv');
+    var w=document.querySelector('[data-field="'+res.wrong[0].id+'"]');
+    if(w){w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});var inp=w.querySelector('input,button');if(inp)setTimeout(function(){inp.focus();},400);}
+    toast('Исправь ошибки и снова нажми «Проверить»');
+  });
+  $('#againBtn').addEventListener('click',function(){closeOv('resOv');askNew();});
+}
+function openOv(id){
+  var o=document.getElementById(id);o.classList.add('open');body.style.overflow='hidden';
+  var f=o.querySelector('button,textarea,input');if(f)setTimeout(function(){f.focus();},80);
+}
+function closeOv(id){document.getElementById(id).classList.remove('open');if(!$$('.ov.open').length)body.style.overflow='';}
+$$('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeOv(o.id);});});
+$('#resClose').addEventListener('click',function(){closeOv('resOv');});
+$('#teaClose').addEventListener('click',function(){closeOv('teaOv');});
+$('#confNo').addEventListener('click',function(){closeOv('confOv');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.ov.open').forEach(function(o){closeOv(o.id);});});
+$('#teacherBtn').addEventListener('click',function(){openOv('teaOv');});
+
+function askNew(){if(filledCount()>0)openOv('confOv');else doNew();}
+function doNew(){
+  S.seed=(Math.random()*4294967295)>>>0;
+  S.answers={};S.refl={};S.checked=false;S.startTs=0;S.attempts=0;S.last=null;
+  body.classList.remove('show-answers');render();save();closeOv('confOv');
+  document.getElementById('sheet1').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  toast('Новый вариант '+variantCode()+' готов');blip(720,0.06,0.04);
+}
+$('#confYes').addEventListener('click',doNew);
+$('#newBtn').addEventListener('click',askNew);
+$('#newBtn2').addEventListener('click',askNew);
+$('#startBtn').addEventListener('click',function(){
+  touchStart();
+  document.getElementById('sheet1').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  var f=document.querySelector('input[data-f]');if(f)setTimeout(function(){f.focus();},450);
+});
+$('#level').addEventListener('change',function(){
+  var lv=this.value;if(!LV[lv])return;
+  S.level=lv;S.answers={};S.refl={};S.checked=false;S.startTs=0;S.attempts=0;
+  body.classList.remove('show-answers');render();save();
+  toast('Уровень: '+LV[lv].name+' · числа обновлены');
+});
+$('#hints').addEventListener('change',function(){S.hints=this.checked;body.classList.toggle('no-hints',!S.hints);save();});
+
+$('#decodeBtn').addEventListener('click',function(){
+  var raw=$('#codeIn').value.trim(),box=$('#decoded');
+  if(!raw){box.className='decoded show';box.innerHTML='<b style="color:var(--redD)">Вставьте код результата.</b>';return;}
+  try{
+    var o=JSON.parse(decodeURIComponent(atob(raw.replace(/^ДД5-/,'').replace(/\s+/g,''))));
+    var h='<div class="mark" style="font-size:30px;color:'+(o.m>=4?'var(--limeD)':(o.m===3?'var(--goldD)':'var(--redD)'))+'">'+o.m+'<small>отметка</small></div>';
+    h+='<div class="res-line">'+esc(o.f||'—')+(o.k?', '+esc(o.k)+' класс':'')+'</div>';
+    h+='<div class="res-meta"><span class="rm">Верно '+o.o+' / '+o.t+'</span><span class="rm">'+o.p+'%</span><span class="rm">'+mmss(o.tm||0)+'</span><span class="rm">попытка '+(o.a||1)+'</span><span class="rm">'+esc(o.d||'')+'</span></div>';
+    if(o.b){h+='<div class="blockres">';o.b.forEach(function(b){var p=b[2]?Math.round(b[1]/b[2]*100):0;h+='<div class="br'+(p<60?' low':'')+'"><span class="nm">'+(BLOCK_NAMES[b[0]]||b[0])+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="sc">'+b[1]+'/'+b[2]+'</span></div>';});h+='</div>';}
+    if(o.w&&o.w.length){h+='<div class="mistakes"><h4>Ошибки ученика</h4>';o.w.forEach(function(w){h+='<div class="mrow"><span class="mq">'+esc(w[0])+'</span><span class="got">'+esc(w[1])+'</span><span class="exp">верно: '+esc(w[2])+'</span></div>';});h+='</div>';}
+    h+='<div class="ov-actions"><button class="btn btn-ghost btn-sm" id="loadVar" type="button">Открыть этот вариант у себя</button></div>';
+    box.className='decoded show';box.innerHTML=h;
+    $('#loadVar').addEventListener('click',function(){
+      S.seed=o.s>>>0;S.level=LV[o.l]?o.l:'base';S.answers={};S.checked=false;S.startTs=0;
+      $('#level').value=S.level;body.classList.remove('show-answers');render();save();closeOv('teaOv');
+      document.getElementById('sheet1').scrollIntoView({behavior:reduce?'auto':'smooth'});
+      toast('Загружен вариант ученика');
+    });
+  }catch(e){
+    box.className='decoded show';
+    box.innerHTML='<b style="color:var(--redD)">Код не распознан.</b> Проверьте, что он скопирован целиком, вместе с началом «ДД5-».';
+  }
+});
+$('#keysBtn').addEventListener('click',function(){
+  var box=$('#keyList'),h='<b>Ключи · вариант '+variantCode()+' · '+LV[S.level].name+'</b>';
+  FIELDS.forEach(function(f){h+='<div>'+esc(f.q)+' → <b style="color:var(--limeD)">'+esc(expText(f))+'</b></div>';});
+  box.innerHTML=h;box.classList.toggle('show');
+});
+$('#printBtn').addEventListener('click',function(){window.print();});
+
+$$('.schip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    var el=document.getElementById(this.getAttribute('data-go'));
+    if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+});
+var ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var y=window.scrollY||window.pageYOffset,probe=y+140,cur='sheet1';
+    ['sheet1','sheet2','sheet3'].forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=probe)cur=id;});
+    $$('.schip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-go')===cur);});
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+
+var actx=null;
+function ensureAudio(){
+  if(!S.sound)return null;
+  if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+  if(actx.state==='suspended')actx.resume();
+  return actx;
+}
+function tone(freq,delay,dur,vol){
+  var c=ensureAudio();if(!c)return;
+  var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05);
+}
+function blip(f,d,v){tone(f,0,d,v);}
+function chord(){tone(523,0,0.35,0.07);tone(659,0.12,0.35,0.07);tone(784,0.24,0.5,0.08);}
+$('#soundBtn').addEventListener('click',function(){
+  S.sound=!S.sound;save();
+  $('#soundIcon').setAttribute('href',S.sound?'#i-sound':'#i-mute');
+  this.setAttribute('aria-pressed',String(S.sound));
+  this.title=S.sound?'Звук включён':'Звук выключен';
+  toast(S.sound?'Звук включён':'Звук выключен');
+  if(S.sound)blip(660,0.07,0.04);
+});
+function confetti(n){
+  if(reduce)return;
+  var colors=['#FF7A18','#FFC53D','#9BD62B','#0FB5A5','#2F6FED','#E8368F'];
+  for(var i=0;i<n;i++){
+    var s=document.createElement('span');
+    s.className='confetti';s.style.left=(Math.random()*100)+'vw';
+    s.style.background=colors[i%colors.length];
+    s.style.animationDuration=(1.9+Math.random()*1.4)+'s';
+    s.style.animationDelay=(Math.random()*0.35)+'s';
+    document.body.appendChild(s);
+    setTimeout(function(el){return function(){el.remove();};}(s),3600);
+  }
+}
+var tt=null;
+function toast(m){$('#toastMsg').textContent=m;var t=$('#toast');t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2600);}
+function copyText(text,msg){
+  function ok(){toast(msg);}
+  function fb(){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok();}catch(e){toast('Не удалось скопировать — выдели текст вручную');}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fb);else fb();
+}
+setInterval(function(){
+  $('#timerVal').textContent=S.startTs?mmss(Math.max(0,Math.round((Date.now()-S.startTs)/1000))):'00:00';
+},1000);
+
+var CAPS=[
+  ['Черта дроби — это знак деления','7 : 3 = 7/3'],
+  ['Дробь читается как частное','5/8 = 5 : 8'],
+  ['Числитель делится нацело — получаем число','24 : 6 = 4'],
+  ['Делим поровну: то, что делят, на тех, между кем','3 : 4 = 3/4']
+];
+var demoIdx=0,demoTimer=null,demoVisible=true;
+function setDemo(i){
+  demoIdx=i;
+  $$('#demoSvg .scene').forEach(function(g){g.classList.toggle('on',+g.getAttribute('data-s')===i);});
+  $$('#demoTabs .dtab').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===i);});
+  $('#demoCap').textContent=CAPS[i][0];
+  $('#demoSub').textContent=CAPS[i][1];
+}
+function restartDemo(){
+  clearInterval(demoTimer);
+  if(reduce)return;
+  demoTimer=setInterval(function(){
+    if(!demoVisible||document.hidden)return;
+    setDemo((demoIdx+1)%4);
+  },4600);
+}
+$$('#demoTabs .dtab').forEach(function(b){
+  b.addEventListener('click',function(){setDemo(+this.getAttribute('data-s'));restartDemo();});
+});
+restartDemo();
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){demoVisible=es[0].isIntersecting;},{threshold:0}).observe($('#demoSvg'));
+}
+
+try{
+  var restored=load();
+  if(!restored||!S.seed)S.seed=(Math.random()*4294967295)>>>0;
+  $('#fio').value=S.fio;$('#klass').value=S.klass;$('#level').value=S.level;$('#hints').checked=S.hints;
+  body.classList.toggle('no-hints',!S.hints);
+  $('#soundIcon').setAttribute('href',S.sound?'#i-sound':'#i-mute');
+  $('#soundBtn').setAttribute('aria-pressed',String(S.sound));
+  render();
+  $('#checkBtn').addEventListener('click',check);
+  onScroll();
+  if(restored&&filledCount()>0)setTimeout(function(){toast('Работа восстановлена — продолжай');},600);
+}catch(err){
+  var eb=$('#errBox');
+  if(eb){eb.style.display='block';eb.textContent='Не удалось запустить работу: '+err.message+'. Обновите страницу или откройте файл в другом браузере.';}
+}
+})();
+</script>
+</body>
+</html>
